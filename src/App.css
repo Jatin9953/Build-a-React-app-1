@@ -1,38 +1,109 @@
-.App {
+/* src/App.css */
+
+/* 1. Background & Layout */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+}
+
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.title {
+  font-size: 3rem;
+  color: #2d3436;
+  margin-bottom: 50px;
+  text-shadow: 2px 2px 0px #dfe6e9;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* 2. Grid System (Responsive) */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Auto-fit columns */
+  gap: 30px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* 3. Card Base Styling (Glassmorphism) */
+.card {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* 4. Avatar Image */
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #fff;
+  padding: 5px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-top: -50px; /* Pulls image up */
+  border: 3px solid white;
+}
+
+.card-header {
+  height: 80px;
+  border-radius: 15px 15px 0 0;
+  margin: -20px -20px 40px -20px; /* Expands to edges */
+}
+
+/* 5. Role-Based Colors (The Creative Part) */
+.card.dev .card-header { background: linear-gradient(45deg, #4facfe, #00f2fe); }
+.card.design .card-header { background: linear-gradient(45deg, #ff9a9e, #fecfef); }
+.card.data .card-header { background: linear-gradient(45deg, #84fab0, #8fd3f4); }
+.card.manager .card-header { background: linear-gradient(45deg, #fccb90, #d57eeb); }
+.card.creative .card-header { background: linear-gradient(45deg, #e0c3fc, #8ec5fc); }
+.card.security .card-header { background: linear-gradient(45deg, #434343, #000000); }
+
+/* 6. Typography & Tags */
+.tag {
+  background: #eee;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #555;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+h3 { margin: 10px 0 5px; color: #333; }
+.job { color: #666; font-weight: 500; margin: 0; }
+.location { color: #888; font-size: 0.9rem; margin-top: 5px; }
+
+/* 7. Button */
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #2d3436;
   color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+button:hover {
+  background: #000;
+  letter-spacing: 1px;
 }
